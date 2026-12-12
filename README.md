@@ -28,11 +28,3 @@ The [Unitrans GTFS schedule](https://unitrans.ucdavis.edu/gtfs) supplies routes,
 For each distinct displayed stop, Flask requests `GET https://api.goswift.ly/real-time/unitrans/predictions?stop=<GTFS stop_id>` with the key in the Authorization header. It matches response groups by route and stop ID, checks trip eligibility when the trip ID is known to GTFS, and removes expired and duplicate times. The checked time records the last successful request (the earliest of the displayed stops). Static timetable times are never presented as live predictions.
 
 GTFS is cached for six hours and predictions for 25 seconds per worker. A failed request is retried on a later refresh. A missing key or failed feed is shown as unavailable. A successful response with no future times is shown as “No upcoming predictions.” The browser hides the board after a failed refresh until it reconnects.
-
-## Tests
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-Tests use a small GTFS fixture and simulated Swiftly responses. No credentials or network connection are needed to run them.
