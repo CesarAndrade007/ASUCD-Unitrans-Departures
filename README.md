@@ -36,4 +36,3 @@ python -m unittest discover -s tests -v
 ```
 
 Tests use a small GTFS fixture and simulated Swiftly responses. No credentials or network connection are needed to run them.
-# ASUCD-Unitrans-Route-Predictions
