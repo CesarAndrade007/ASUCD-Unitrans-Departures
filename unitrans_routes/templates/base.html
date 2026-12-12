@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <noscript><meta http-equiv="refresh" content="30"></noscript>
+    <title>Unitrans | {{ terminal_name }} Departures</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <script defer src="{{ url_for('static', filename='js/general.js') }}"></script>
+  </head>
+  <body data-rotate="{{ 'true' if rotate else 'false' }}">
+    <div class="departure-board">
+      <header class="board-header">
+        {% include "partials/header.html" %}
+      </header>
+
+      <main>
+        <div id="results" data-url="{{ board_url }}" data-next="{{ next_board_url }}">
+          {% include "partials/departures.html" %}
+          <p id="connection-error" class="notice" role="status" hidden>
+            Departure times unavailable. Please refer to unitrans.ucdavis.edu for more details.
+          </p>
+        </div>
+      </main>
+
+      <footer class="board-footer" aria-label="Board pagination">
+        <span id="page-count" class="visually-hidden"></span>
+        <span id="page-dots" aria-hidden="true"></span>
+      </footer>
+    </div>
+  </body>
+</html>

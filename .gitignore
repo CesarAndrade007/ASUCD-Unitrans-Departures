@@ -1,0 +1,12 @@
+# Environment Variables
+*.env
+.env.*
+!.template.env
+
+# Compiled Files
+__pycache__/
+.vscode/
+.idea/
+
+
+.venv/

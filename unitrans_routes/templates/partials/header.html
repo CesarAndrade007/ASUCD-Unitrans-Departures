@@ -1,0 +1,29 @@
+
+{% block content %}
+  <img class="board-brand" src="{{ url_for('static', filename='images/unitrans_brand.png') }}" alt="ASUCD City of Davis Unitrans" aria-label="ASUCD Unitrans Logo">
+  
+  {% if terminal_name == 'Silo' %}
+    <h1 class="board-title">{{ terminal_name }} Bus Terminal Departures</h1>
+  {% elif terminal_name == 'Memorial Union' %}
+    <div id="board-title-container">
+      <h1 class="location">{{ terminal_name }}</h1>
+      <h1 class="board-title">Bus Terminal Departures</h1>
+    </div>
+  {% endif %}
+
+  <div class="board-status">
+    <time id="board-clock" class="board-clock" datetime="{{ current_time.isoformat() }}" aria-label="Time">
+      {{ current_time.strftime('%I:%M %p').lstrip('0') }}
+    </time>
+    <br>
+    <div id="feed-status">
+      {% if updated %}
+        Departure predictions updated as of <time datetime="{{ updated.isoformat() }}">{{ updated.strftime('%I:%M %p').lstrip('0') }}</time>
+      {% elif not configured or feed_failed %}
+        Departure predictions unavailable
+      {% else %}
+        Waiting for updated departure times...
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

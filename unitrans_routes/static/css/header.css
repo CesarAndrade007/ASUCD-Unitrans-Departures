@@ -1,0 +1,140 @@
+.departure-board {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.board-header {
+  height: clamp(4rem, 12.2vh, 11rem);
+  padding: .25vh 1.2vw .25vh .65vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  background: var(--unitrans-red);
+  border-bottom: 8px solid var(--banner-red);
+  color: white;
+}
+
+.board-brand {
+  display: block;
+  width: auto;
+  height: 96%;
+  max-width: 41%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.board-status {
+  text-align: right;
+}
+
+.board-clock {
+  display: block;
+  font-size: clamp(1.75rem, 2.8vw, 5rem);
+  font-variant-numeric: tabular-nums;
+}
+
+#feed-status {
+  margin-top: .18em;
+  font-size: clamp(0.75rem, 0.50vw, 1.4rem);
+}
+
+.departure-board main {
+  flex: 1;
+}
+
+#board-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.board-title, .location {
+  margin: 0;
+  padding: 0.75vh;
+  color: white;
+  font-size: clamp(1.22rem, 3vw, 8rem);
+  text-align:center;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+.scheduled small {
+  display: block;
+  font-size: .38em;
+}
+
+.notice {
+  margin: 0;
+  padding: .55rem 1rem;
+  background: #fff2db;
+}
+
+.board-footer {
+  display: grid;
+  place-items: center;
+  height: 1rem;
+}
+
+#page-dots {
+  display: flex;
+  gap: .35rem;
+}
+
+.dot {
+  width: .4rem;
+  height: .4rem;
+  border-radius: 50%;
+  background: #d4d4d4;
+}
+
+.dot.current {
+  background: var(--unitrans-red);
+}
+
+.dot:only-child {
+  visibility: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+@media (min-width: 1500px) and (min-height: 800px) and (orientation: landscape) {
+  .departure-board main, #results {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .board-header {
+    height: 22vh;
+    padding: 30px;
+  }
+
+  .board-clock {
+    font-size: 4.8vw;
+    font-weight: 750;
+    line-height: 1;
+  }
+
+  #feed-status {
+    font-size: 1vw;
+    margin-top: 0;
+  }
+
+  .departures thead th:nth-child(2) {
+    padding-inline-start: 1vw;
+  }
+}

@@ -1,0 +1,61 @@
+{% block content %}
+  {% if catalog_failed %}
+    <p class="notice">{{ 'Using the last available route and stop list.' if has_catalog else 'The Unitrans route and stop list is temporarily unavailable.' }}</p>
+  {% endif %}
+
+  {% if updated and feed_failed %}
+    <p class="notice">Live predictions are temporarily unavailable for some stops.</p>
+  {% endif %}
+
+  {% if cards %}
+    <table class="departures" aria-label="{{ terminal_name }} terminal departures">
+      <colgroup>
+        <col class="route-col">
+        <col class="destination-col">
+        <col class="schedule-col">
+        <col class="eta-col">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Route</th>
+          <th scope="col">Destinations</th>
+          <th scope="col">Next Scheduled Departure</th>
+          <th scope="col">Departs In</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for card in cards %}
+          <tr data-route="{{ card.route }}"{% if card.color %} style="--route-color: {{ card.color }}"{% endif %}>
+            <th scope="row">
+              <span class="route-badge length-{{ card.route|length }}">{{ card.route }}</span>
+              <span class="visually-hidden">{{ card.stop }}</span>
+            </th>
+            <td class="destination">{{ card.destination }}</td>
+            <td class="scheduled">
+              {% if card.scheduled %}
+                {% if card.scheduled.date() != current_time.date() %}
+                  {{ card.scheduled.strftime('%b %d') }} - 
+                {% endif %}
+                <time datetime="{{ card.scheduled.isoformat() }}">{{ card.scheduled.strftime('%I:%M %p').lstrip('0') }}</time>
+              {% else %}
+                <span aria-label="Schedule unavailable">—</span>
+              {% endif %}
+            </td>
+            <td class="eta">
+              {% if card.predicted %}
+                {% set mins = ((card.predicted.timestamp() - current_time.timestamp()) / 60) | int %}
+                <time datetime="{{ card.predicted.isoformat() }}">
+                  {{ 'NOW' if mins < 1 else '%d min.' % mins }}
+                </time>
+              {% else %}
+                <span aria-label="{{ 'Departure times unavailable' if card.unavailable else 'No upcoming departures' }}">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% elif has_catalog %}
+    <p class="notice">No terminal boarding stops are listed for this display.</p>
+  {% endif %}
+{% endblock %}

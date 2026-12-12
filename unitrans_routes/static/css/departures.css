@@ -1,0 +1,177 @@
+/* Departure table: signage colors, alignment and row separation. */
+.departures {
+  --table-ink: #19232e;
+  --table-muted: #4a5866;
+  --table-line: #003A5D;
+  color: var(--table-ink);
+}
+
+.departures {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.route-col {
+  width: 12%;
+}
+
+.destination-col {
+  width: 31%;
+}
+
+.schedule-col {
+  width: 33%;
+}
+
+.eta-col {
+  width: 20%;
+}
+
+.departures thead th {
+  height: 8.1vh;
+  padding: .22em .12em;
+  font-size: clamp(0.85rem, 1vw, 4rem);
+  line-height: 1.06;
+}
+
+.departures th, .departures td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.departures tbody tr {
+  height: 13.4vh;
+}
+
+.departures tbody td, .departures tbody th {
+  padding: .24vh .55vw;
+}
+
+.departures thead th {
+  background: #022851;
+  color: white;
+  border-bottom: 8px solid #aab7c1;
+}
+
+.departures thead th:nth-child(2) {
+  text-align: left;
+  padding-inline-start: 2.8vw;
+}
+
+.departures tbody tr {
+  background: #fff;
+}
+
+.departures tbody tr:nth-child(even) {
+  background: #f5f7f9;
+}
+
+.departures .route-badge {
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12);
+  padding: 10px;
+}
+
+.departures .scheduled,
+.departures .eta {
+  letter-spacing: -.025em;
+}
+
+.departures .eta time {
+  color: #8b1234;
+}
+
+.departures .scheduled small,
+.departures td > span[aria-label] {
+  color: var(--table-muted);
+}
+
+.route-badge {
+  --diameter: clamp(2.55rem, 5.7vw, 10rem);
+  display: inline-grid;
+  place-items: center;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  background: var(--route-color, #505969);
+  color: white;
+  font: 700 calc(var(--diameter) * .60)/1 Arial, sans-serif;
+}
+
+.route-badge.length-2 {
+  font-size: calc(var(--diameter) * .48);
+}
+
+.route-badge.length-3 {
+  font-size: calc(var(--diameter) * .37);
+}
+
+.scheduled, .eta {
+  font-size: clamp(1.05rem, 2.1vw, 7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.scheduled time, .eta time {
+  white-space: nowrap;
+}
+
+.departures .destination {
+  /* padding-left: 2.8vw;
+  padding-right: 1.4vw; */
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 2vw, 4rem);
+  font-weight: 700;
+}
+
+
+@media (min-width: 1500px) and (min-height: 800px) and (orientation: landscape) {
+  #results {
+    flex: 1;
+  }
+  .departures {
+    flex: 1;
+    margin-bottom: 4px;
+  }
+  .route-col {
+    width: 10%;
+  }
+  .destination-col {
+    width: 50%;
+  }
+  .schedule-col {
+    width: 29%;
+  }
+  .eta-col {
+    width: 15%;
+  }
+  .departures thead th {
+    height: 7vh;
+    font-size: 2vw;
+    padding: .1em;
+  }
+  .departures tbody tr {
+    height: auto;
+  }
+  .departures tbody td, .departures tbody th {
+    padding: .2vh .4vw;
+  }
+  .departures .destination {
+    font-size: 2vw;
+    padding-inline: 1vw;
+  }
+  .route-badge {
+    --diameter: 9vh;
+  }
+  .scheduled, .eta {
+    font-size: 2.6vw;
+    line-height: 1;
+  }
+  .eta {
+    font-size: 2.6vw;
+  }
+  .scheduled small {
+    font-size: .28em;
+  }
+}
