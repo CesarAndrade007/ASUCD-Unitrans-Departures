@@ -1,6 +1,6 @@
-# Unitrans Route Predictions Dashboard
+# Unitrans Departures Dashboard
 
-A Flask departure board for Memorial Union and Silo. Each row shows a route, its boarding platform, and up to three upcoming Swiftly estimates. Routes read down the left column and then the right. To ensure all routes are legible to the rider and fit the entire display, auto-scroll pagination is implemented with a frequency of 12 seconds. This application also fetches predictions every 30 seconds without restarting the auto-scroll pagination. This ensures real-time data is being provided whilst still providing necessary information to the rider.
+A Flask departure dashboard for Memorial Union and Silo. Each row shows a route, its boarding platform, and up to three upcoming Swiftly estimates. Routes read down the left column and then the right. To ensure all routes are legible to the rider and fit the entire display, auto-scroll pagination is implemented with a frequency of 12 seconds. This application also fetches predictions every 30 seconds without restarting the auto-scroll pagination. This ensures real-time data is being provided whilst still providing necessary information to the rider.
 
 #### To view Memorial Union departures, visit the following endpoints:
 - `departures.unitrans.ucdavis.edu/`
