@@ -1,3 +1,3 @@
-from unitrans_routes import create_app
+from unitrans_departures import create_app
 
 app = create_app()

@@ -13,7 +13,6 @@
   justify-content: space-between;
   gap: .8rem;
   background: var(--unitrans-red);
-  border-bottom: 8px solid var(--banner-red);
   color: white;
 }
 
@@ -124,13 +123,13 @@
   }
 
   .board-clock {
-    font-size: 4.8vw;
+    font-size: 6vw;
     font-weight: 750;
     line-height: 1;
   }
 
   #feed-status {
-    font-size: 1vw;
+    font-size: 1.25vw;
     margin-top: 0;
   }
 

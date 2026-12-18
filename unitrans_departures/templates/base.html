@@ -8,7 +8,8 @@
 
     <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-    <script defer src="{{ url_for('static', filename='js/general.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery-4.1.0.min.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/departures/board.js') }}"></script>
   </head>
   <body data-rotate="{{ 'true' if rotate else 'false' }}">
     <div class="departure-board">

@@ -72,10 +72,9 @@ def load_catalog(source):
 
         stops = {r["stop_id"]: r["stop_name"] for r in rows("stops")}
         trips = {r["trip_id"]: r for r in rows("trips")}
-
         calendar = list(rows("calendar")) if "calendar.txt" in archive.namelist() else []
-
         exceptions = defaultdict(list)
+
         if "calendar_dates.txt" in archive.namelist():
             for r in rows("calendar_dates"):
                 exceptions[r["date"]].append((r["service_id"], r["exception_type"]))
@@ -101,15 +100,16 @@ def load_catalog(source):
     return Catalog(routes, stops, boardable, trips, calendar, exceptions, departures)
 
 
-def fetch_stop(agency, key, stop):
+def fetch_stop(gateway, agency, key, stop):
     response = requests.get(
-        f"https://api.goswift.ly/real-time/{agency}/predictions",
+        f"https://{gateway}/real-time/{agency}/predictions",
         params={"stop": stop}, headers={"Authorization": key, "Accept": "application/json"},
         timeout=(3, 6),
     )
     response.raise_for_status()
     payload = response.json()
     groups = payload.get("data") if isinstance(payload, dict) and payload.get("success") is not False else None
+    
     if not isinstance(groups, dict) or not isinstance(groups.get("predictionsData"), list):
         raise ValueError("Invalid Swiftly predictions response")
 
@@ -149,20 +149,22 @@ class FeedCache:
                     checked, failed = int(time()), False
                 except FEED_ERRORS as exc:
                     # Avoid dumping headers, credentials or raw upstream payloads.
-                    logger.warning("Unable to refresh %s (%s, HTTP %s)", key,
-                                   type(exc).__name__, getattr(getattr(exc, "response", None), "status_code", None))
+                    logger.warning("Unable to refresh %s (%s, HTTP %s)", key, type(exc).__name__, getattr(getattr(exc, "response", None), "status_code", None))
+                    
                     if not keep_old:
                         value, checked = None, None
                     failed = True
                 self.entries[key] = (monotonic() + (20 if failed else ttl), value, checked, failed)
             return value, checked, failed
 
+    # Retrieve GTFS file every 6 hours
     def catalog(self, config, logger):
         return self.cached("GTFS", 21600, lambda: load_catalog(config["GTFS_SOURCE"]), logger, keep_old=True)
 
+    # Retrieve predictions from the Swiftly API every 30 seconds
     def predictions(self, stops, config, logger):
         def one(stop):
-            return stop, self.cached(stop, 25, lambda: fetch_stop(config["SWIFTLY_AGENCY_KEY"], config["SWIFTLY_API_KEY"], stop), logger)
+            return stop, self.cached(stop, 30, lambda: fetch_stop(config['SWIFTLY_API_GATEWAY'], config["SWIFTLY_AGENCY_KEY"], config["SWIFTLY_API_KEY"], stop), logger)
 
         with ThreadPoolExecutor(max_workers=5) as pool:
             return dict(pool.map(one, stops))

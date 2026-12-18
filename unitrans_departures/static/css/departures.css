@@ -117,8 +117,8 @@
 }
 
 .departures .destination {
-  /* padding-left: 2.8vw;
-  padding-right: 1.4vw; */
+  padding-left: 2.8vw;
+  padding-right: 1.4vw;
   text-align: left;
   overflow-wrap: anywhere;
   font-size: clamp(1rem, 2vw, 4rem);
@@ -158,7 +158,7 @@
     padding: .2vh .4vw;
   }
   .departures .destination {
-    font-size: 2vw;
+    font-size: 2.5vw;
     padding-inline: 1vw;
   }
   .route-badge {
